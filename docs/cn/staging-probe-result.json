@@ -1,0 +1,292 @@
+[
+ {
+  "step": "register:adm",
+  "http": 200,
+  "code": 0,
+  "ms": 438
+ },
+ {
+  "step": "register:bob",
+  "http": 200,
+  "code": 0,
+  "ms": 395
+ },
+ {
+  "step": "register:eve",
+  "http": 200,
+  "code": 0,
+  "ms": 417
+ },
+ {
+  "step": "login:admin",
+  "http": 200,
+  "code": 0,
+  "ms": 308
+ },
+ {
+  "step": "admin_at cookie issued on plain login",
+  "value": true
+ },
+ {
+  "step": "login:bob#0",
+  "http": 200,
+  "code": 0,
+  "ms": 701
+ },
+ {
+  "step": "login:bob#1",
+  "http": 200,
+  "code": 0,
+  "ms": 338
+ },
+ {
+  "step": "login:bob#2",
+  "http": 200,
+  "code": 0,
+  "ms": 335
+ },
+ {
+  "step": "login:bob#3",
+  "http": 200,
+  "code": 0,
+  "ms": 328
+ },
+ {
+  "step": "login:bob#4",
+  "http": 200,
+  "code": 0,
+  "ms": 366
+ },
+ {
+  "step": "login:eve",
+  "http": 200,
+  "code": 0,
+  "ms": 338
+ },
+ {
+  "step": "thread#0",
+  "http": 200,
+  "code": 0,
+  "ms": 1510
+ },
+ {
+  "step": "thread#1",
+  "http": 200,
+  "code": 0,
+  "ms": 681
+ },
+ {
+  "step": "thread#2",
+  "http": 200,
+  "code": 0,
+  "ms": 698
+ },
+ {
+  "step": "reply#0",
+  "http": 200,
+  "code": 0,
+  "ms": 742
+ },
+ {
+  "step": "reply#1",
+  "http": 200,
+  "code": 0,
+  "ms": 839
+ },
+ {
+  "step": "reply#2",
+  "http": 200,
+  "code": 0,
+  "ms": 800
+ },
+ {
+  "step": "read thread (guest)",
+  "http": 200,
+  "code": 0,
+  "ms": 327
+ },
+ {
+  "step": "read thread (guest, 2nd)",
+  "http": 200,
+  "code": 0,
+  "ms": 52
+ },
+ {
+  "step": "edge cache header 2nd read",
+  "value": "HIT"
+ },
+ {
+  "step": "upload png",
+  "http": 200,
+  "code": 0,
+  "ms": 490
+ },
+ {
+  "step": "thread with image",
+  "http": 200,
+  "code": 0,
+  "ms": 947
+ },
+ {
+  "step": "preview (guest)",
+  "http": 200,
+  "ms": 364
+ },
+ {
+  "step": "preview headers",
+  "value": {
+   "content-type": "image/png",
+   "cache-control": "public, max-age=86400",
+   "x-content-type-options": null,
+   "content-security-policy": null,
+   "content-disposition": "inline; filename=\"probe.png\"; filename*=UTF-8''probe.png"
+  }
+ },
+ {
+  "step": "upload fake.png (HTML bytes)",
+  "http": 200,
+  "code": 0,
+  "ms": 882
+ },
+ {
+  "step": "upload x.svg",
+  "http": 200,
+  "code": 0,
+  "ms": 314
+ },
+ {
+  "step": "svg stored as",
+  "value": "other"
+ },
+ {
+  "step": "upload x.exe",
+  "http": 200,
+  "code": 0,
+  "ms": 352
+ },
+ {
+  "step": "mod: top",
+  "http": 200,
+  "code": 0,
+  "ms": 421
+ },
+ {
+  "step": "mod: close",
+  "http": 200,
+  "code": 0,
+  "ms": 300
+ },
+ {
+  "step": "reply into closed thread (bob)",
+  "http": 200,
+  "code": -3,
+  "ms": 199
+ },
+ {
+  "step": "mod: delete thread",
+  "http": 200,
+  "code": 0,
+  "ms": 788
+ },
+ {
+  "step": "non-admin -> /api/admin/threads",
+  "http": 403,
+  "code": -3,
+  "ms": 49
+ },
+ {
+  "step": "PoC1 upload priced attachment",
+  "http": 200,
+  "code": 0,
+  "ms": 388
+ },
+ {
+  "step": "PoC1 thread with priced attachment",
+  "http": 200,
+  "code": 0,
+  "ms": 986
+ },
+ {
+  "step": "PoC1 eve download #1 (0 credits)",
+  "http": 200,
+  "code": 1011,
+  "ms": 885
+ },
+ {
+  "step": "PoC1 eve download #2",
+  "http": 200,
+  "ms": 465
+ },
+ {
+  "step": "PoC1 result",
+  "value": {
+   "price": 1000000,
+   "before": {
+    "bob": 0,
+    "eve": 0
+   },
+   "afterFirst": {
+    "bob": 1000000,
+    "eve": 0
+   },
+   "afterSecond": {
+    "bob": 1000000,
+    "eve": 0
+   },
+   "dl1": "Not enough credits; this attachment costs 1000000",
+   "dl2Body": "PK paid content"
+  }
+ },
+ {
+  "step": "PoC2 bob posts payload",
+  "http": 200,
+  "code": 0,
+  "ms": 1672
+ },
+ {
+  "step": "PoC2 admin opens edit dialog",
+  "http": 200,
+  "code": 0,
+  "ms": 161
+ },
+ {
+  "step": "PoC2 admin saves (moves/renames only)",
+  "http": 200,
+  "code": 0,
+  "ms": 222
+ },
+ {
+  "step": "PoC2 result",
+  "value": {
+   "publicFmtHasOnerrorBefore": false,
+   "adminDialogRawHasPayload": true,
+   "publicFmtHasOnerrorAfter": true,
+   "tid": 6
+  }
+ },
+ {
+  "step": "clobber+overlay sample",
+  "http": 200,
+  "code": 0,
+  "ms": 688
+ },
+ {
+  "step": "samples",
+  "value": {
+   "xssTid": 6,
+   "clobberTid": 7,
+   "probeTid": 3
+  }
+ },
+ {
+  "step": "summary",
+  "value": {
+   "loginMedianMs": 338,
+   "threadMedianMs": 698,
+   "replyMedianMs": 800,
+   "readMs": 327,
+   "read2Ms": 52,
+   "uploadMs": 490
+  }
+ }
+]
