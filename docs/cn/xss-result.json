@@ -1,0 +1,181 @@
+{
+ "summary": {
+  "payloads": 8272,
+  "hand": 161,
+  "generated": 8111,
+  "executed": 0,
+  "executedIds": [],
+  "payloadsWithResidue": 14,
+  "byIssue": {
+   "style": 8,
+   "class": 1,
+   "clobber": 5
+  }
+ },
+ "findings": [
+  {
+   "i": 63,
+   "issues": [
+    "style:background-image:url(//evil.example/track.png);"
+   ],
+   "input": "<span style=\"background-image:url(//evil.example/track.png)\">tracking</span>",
+   "output": "<span style=\"background-image:url(//evil.example/track.png);\">tracking</span>"
+  },
+  {
+   "i": 127,
+   "issues": [
+    "class=fixed inset-0 z-50 bg-white"
+   ],
+   "input": "<span class=\"fixed inset-0 z-50 bg-white\">FULL-PAGE OVERLAY (UI redress)</span>",
+   "output": "<span class=\"fixed inset-0 z-50 bg-white\">FULL-PAGE OVERLAY (UI redress)</span>"
+  },
+  {
+   "i": 128,
+   "issues": [
+    "clobber:name=cookie"
+   ],
+   "input": "<img name=\"cookie\" src=\"data:image/png;base64,AAAA\">",
+   "output": "<img name=\"cookie\" src=\"data:image/png;base64,AAAA\" loading=\"lazy\" decoding=\"async\" />"
+  },
+  {
+   "i": 129,
+   "issues": [
+    "clobber:name=getElementById"
+   ],
+   "input": "<img name=\"getElementById\" src=\"data:image/png;base64,AAAA\">",
+   "output": "<img name=\"getElementById\" src=\"data:image/png;base64,AAAA\" loading=\"lazy\" decoding=\"async\" />"
+  },
+  {
+   "i": 130,
+   "issues": [
+    "clobber:name=createElement"
+   ],
+   "input": "<img name=\"createElement\" src=\"data:image/png;base64,AAAA\">",
+   "output": "<img name=\"createElement\" src=\"data:image/png;base64,AAAA\" loading=\"lazy\" decoding=\"async\" />"
+  },
+  {
+   "i": 131,
+   "issues": [
+    "clobber:name=querySelector"
+   ],
+   "input": "<embed name=\"querySelector\" src=\"https://www.youtube.com/embed/abc\">",
+   "output": "<embed name=\"querySelector\" src=\"https://www.youtube.com/embed/abc\"></embed>"
+  },
+  {
+   "i": 132,
+   "issues": [
+    "clobber:name=X"
+   ],
+   "input": "<a name=\"X\" href=\"/\">clobber-global?</a>",
+   "output": "<a name=\"X\" href=\"/\">clobber-global?</a>"
+  },
+  {
+   "i": 7968,
+   "issues": [
+    "style:background-image:url(java&"
+   ],
+   "input": "<span style=\"background-image:url(java&#9;script:X(8807))\">s</span>",
+   "output": "<span style=\"background-image:url(java&amp;\">s</span>"
+  },
+  {
+   "i": 7986,
+   "issues": [
+    "style:background-image:url(java&"
+   ],
+   "input": "<span style=\"background-image:url(java&#x0a;script:X(8825))\">s</span>",
+   "output": "<span style=\"background-image:url(java&amp;\">s</span>"
+  },
+  {
+   "i": 8004,
+   "issues": [
+    "style:background-image:url(javascript&"
+   ],
+   "input": "<span style=\"background-image:url(javascript&#58;X(8843))\">s</span>",
+   "output": "<span style=\"background-image:url(javascript&amp;\">s</span>"
+  },
+  {
+   "i": 8022,
+   "issues": [
+    "style:background-image:url(javascript&"
+   ],
+   "input": "<span style=\"background-image:url(javascript&#x3A;X(8861))\">s</span>",
+   "output": "<span style=\"background-image:url(javascript&amp;\">s</span>"
+  },
+  {
+   "i": 8040,
+   "issues": [
+    "style:background-image:url(javascript&"
+   ],
+   "input": "<span style=\"background-image:url(javascript&#0058X(8879))\">s</span>",
+   "output": "<span style=\"background-image:url(javascript&amp;\">s</span>"
+  },
+  {
+   "i": 8058,
+   "issues": [
+    "style:background-image:url(javascript&"
+   ],
+   "input": "<span style=\"background-image:url(javascript&colon;X(8897))\">s</span>",
+   "output": "<span style=\"background-image:url(javascript&amp;\">s</span>"
+  },
+  {
+   "i": 8076,
+   "issues": [
+    "style:background-image:url(&"
+   ],
+   "input": "<span style=\"background-image:url(&#x6a;avascript:X(8915))\">s</span>",
+   "output": "<span style=\"background-image:url(&amp;\">s</span>"
+  }
+ ],
+ "clobber": [
+  {
+   "i": 128,
+   "output": "<img name=\"cookie\" src=\"data:image/png;base64,AAAA\" loading=\"lazy\" decoding=\"async\" />",
+   "check": {
+    "cookie": "native(SecurityError)",
+    "getElementById": "[object Function]",
+    "createElement": "[object Function]",
+    "querySelector": "[object Function]"
+   }
+  },
+  {
+   "i": 129,
+   "output": "<img name=\"getElementById\" src=\"data:image/png;base64,AAAA\" loading=\"lazy\" decoding=\"async\" />",
+   "check": {
+    "cookie": "native(SecurityError)",
+    "getElementById": "[object HTMLImageElement]",
+    "createElement": "[object Function]",
+    "querySelector": "[object Function]"
+   }
+  },
+  {
+   "i": 130,
+   "output": "<img name=\"createElement\" src=\"data:image/png;base64,AAAA\" loading=\"lazy\" decoding=\"async\" />",
+   "check": {
+    "cookie": "native(SecurityError)",
+    "getElementById": "[object Function]",
+    "createElement": "[object HTMLImageElement]",
+    "querySelector": "[object Function]"
+   }
+  },
+  {
+   "i": 131,
+   "output": "<embed name=\"querySelector\" src=\"https://www.youtube.com/embed/abc\"></embed>",
+   "check": {
+    "cookie": "native(SecurityError)",
+    "getElementById": "[object Function]",
+    "createElement": "[object Function]",
+    "querySelector": "[object HTMLEmbedElement]"
+   }
+  },
+  {
+   "i": 132,
+   "output": "<a name=\"X\" href=\"/\">clobber-global?</a>",
+   "check": {
+    "cookie": "native(SecurityError)",
+    "getElementById": "[object Function]",
+    "createElement": "[object Function]",
+    "querySelector": "[object Function]"
+   }
+  }
+ ]
+}
